@@ -9,7 +9,8 @@ truth and a comparison with cuVSLAM (Korovko et al., 2025). Course assignment, c
 |---|---|---|
 | Stereo, longer IMU queue | 0.044 m | 0.583 deg |
 | One camera, longer IMU queue | 0.053 m | 0.539 deg |
-| Stereo, released code | @@STOCKPOS@@ m | @@STOCKROT@@ deg |
+| Stereo, released code (4 runs) | 0.108 to 0.190 m | 2.04 to 4.80 deg |
+| Stereo, released code (run 4) | diverged | diverged |
 | Paper, stereo (mean of ten runs) | 0.061 m | 0.856 deg |
 
 The released code loses IMU messages on this computer. See problem 5 in

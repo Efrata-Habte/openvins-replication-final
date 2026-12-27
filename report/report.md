@@ -10,7 +10,7 @@
 
 ## Abstract
 
-Odometry systems estimate how a robot moves, and their error grows with distance. This report studies two visual-inertial methods, cuVSLAM and OpenVINS, and replicates OpenVINS in ROS 2 Jazzy on the EuRoC sequence V1_01_easy. With the released code, the absolute trajectory error (ATE) was @@STOCKRANGE@@ m over five runs, about three times the 0.061 m in the paper. The cause was lost IMU data: a very short message queue dropped about 30% of the IMU updates. After making the queue longer, the ATE fell to 0.044 m and 0.58 deg, better than the paper's average, and repeated runs gave identical results. With one camera the ATE was 0.053 m. In the published results, OpenVINS is more accurate than cuVSLAM odometry on EuRoC, while cuVSLAM is much faster because it uses a GPU.
+Odometry systems estimate how a robot moves, and their error grows with distance. This report studies two visual-inertial methods, cuVSLAM and OpenVINS, and replicates OpenVINS in ROS 2 Jazzy on the EuRoC sequence V1_01_easy. With the released code, the absolute trajectory error (ATE) was 0.108 to 0.190 m in four runs, against 0.061 m in the paper, and a fifth run diverged. The cause was lost IMU data: about 30% of the updates went missing. With a longer message queue the ATE fell to 0.044 m and 0.58 deg, and repeated runs gave identical results. With one camera the ATE was 0.053 m. In the published results, OpenVINS is more accurate than cuVSLAM odometry on EuRoC, while cuVSLAM is much faster because it uses a GPU.
 
 ## 1. Introduction
 
@@ -127,13 +127,16 @@ Figure 2. OpenVINS (stereo, longer IMU queue) against ground truth, after alignm
 
 | Configuration | Runs | ATE position (m) | ATE rotation (deg) | IMU updates lost |
 |---|---|---|---|---|
-| Released code, stereo | 5 | @@STOCKPOS@@ | @@STOCKROT@@ | @@STOCKLOSS@@ |
+| Released code, stereo | 4 | 0.160 (0.108 to 0.190) | 3.56 (2.04 to 4.80) | 30 to 31% |
+| Released code, stereo, run 4 | 1 | 630 (diverged) | 46.0 | 33% |
 | Longer IMU queue, stereo | 4 | **0.044** (all runs) | **0.583** (all runs) | 0 |
 | Paper, stereo with SLAM features [2] | 10 | 0.061 (mean) | 0.856 (mean) | not reported |
 
-Table 1. ATE on V1_01_easy. Values for the released code are mean ± standard deviation.
+Table 1. ATE on V1_01_easy. The first row gives the mean and range of runs 1, 2, 3 and 5.
 
-Figure 3 shows where the released code goes wrong. Its error is higher almost everywhere and has two sudden peaks, near 105 s and at the end. With the longer queue the error never exceeds 0.1 m.
+The released code gave a different result every time, and run 4 lost track completely after about 42 s. Other programs were also running on the computer during run 4, so I report it separately and leave it out of the mean.
+
+Figure 3 shows where run 1 goes wrong. Its error is higher almost everywhere and has two sudden peaks, near 105 s and at the end. The first peak follows the longest gap in its IMU updates, 80 ms at 102.5 s. With the longer queue the error never exceeds 0.1 m.
 
 ![Error over time](figures/error_over_time.png)
 
@@ -162,9 +165,9 @@ OpenVINS needed 17.4 ms per stereo frame on average, well within the 50 ms betwe
 
 ### 6.1 Comparison with the paper
 
-My first result was three times worse than the paper's and my final one is slightly better. Both differences need an explanation.
+With the released code my error was about two to three times the paper's, and with the longer queue it is slightly lower. Both differences need an explanation.
 
-**Why the released code did worse.** OpenVINS uses the IMU to predict its motion between images. In my first run, 8,354 of 27,990 expected IMU updates were missing. The queue for incoming IMU messages holds only five, which is 25 ms of data. Processing one stereo frame takes about 16 ms on average and sometimes longer, so the most likely explanation is that messages arrive while the program is busy and get thrown away. Changing only the queue removed the loss and cut the error from @@STOCKMEAN@@ m to 0.044 m. The images were not the problem, since no gaps appeared in the output. The paper does not say how its data was fed to the program, but its results do not suggest a loss like this.
+**Why the released code did worse.** OpenVINS uses the IMU to predict its motion between images. In my first run, 8,354 of 27,990 expected IMU updates were missing, and the other runs of the released code lost a similar share. The queue for incoming IMU messages holds only five, which is 25 ms of data. Processing one stereo frame took about 16 ms on average but up to 90 ms, so the most likely explanation is that messages arrive while the program is busy and get thrown away. Changing only the queue removed the loss and cut the mean error from 0.160 m to 0.044 m. It also explains why the results varied: which messages are lost depends on what the computer is doing at that moment. Run 4 lost the most, 33%, and diverged. The images were not the problem, since no gaps appeared in the output. The paper does not say how its data was fed to the program, but its results do not suggest a loss like this.
 
 **Why the corrected result differs from 0.061 m.** I see three likely reasons, although I did not test them separately:
 
@@ -188,7 +191,7 @@ The difference of 0.017 m is small, and this is one easy sequence. I would not c
 | Alignment | No scale correction in my evaluation | With scale correction |
 | Runtime | Paper: 1.2 times real time, single thread. Mine: 17.4 ms per frame | 1.3 ms per call on an RTX 4090, 3.8 ms on a Jetson AGX Orin (stereo-inertial) |
 | Hardware | Ordinary CPU | NVIDIA GPU |
-| Failure cases | Lost IMU messages (my runs); wrong calibration without online correction (508.7 m error in simulation) | Few visual features with a single camera; mono-depth at 720p overloads the Jetson |
+| Failure cases | Lost IMU messages (my runs, one diverged); wrong calibration without online correction (508.7 m error in simulation) | Few visual features with a single camera; mono-depth at 720p overloads the Jetson |
 
 Table 3. Comparison of the two methods [1], [2].
 
@@ -196,7 +199,7 @@ On the most similar published results, stereo-inertial odometry on EuRoC, OpenVI
 
 ## 7. Conclusion
 
-I replicated OpenVINS on EuRoC V1_01_easy and reached an ATE of 0.044 m and 0.58 deg, close to the paper's 0.061 m and 0.856 deg. The released ROS 2 code did not reach this on my computer until I fixed the loss of IMU messages, which had tripled the error without any warning. The main lesson for me is that real-time data handling can matter as much as the algorithm, and that comparing with ground truth is the only way to notice such a problem. In the published results OpenVINS is the more accurate odometry on EuRoC, while cuVSLAM is faster and supports more cameras, but needs an NVIDIA GPU.
+I replicated OpenVINS on EuRoC V1_01_easy and reached an ATE of 0.044 m and 0.58 deg, close to the paper's 0.061 m and 0.856 deg. The released ROS 2 code did not reach this on my computer until I fixed the loss of IMU messages. That loss made the error two to three times larger without any warning, and in one run the estimate diverged. The main lesson for me is that real-time data handling can matter as much as the algorithm, and that comparing with ground truth is the only way to notice such a problem. In the published results OpenVINS is the more accurate odometry on EuRoC, while cuVSLAM is faster and supports more cameras, but needs an NVIDIA GPU.
 
 ## References
 

@@ -15,7 +15,7 @@ h2 { font-size: 13pt; margin: 13pt 0 4pt; } h3 { font-size: 11pt; margin: 9pt 0 
 h2, h3 { break-after: avoid; } p { margin: 0 0 6pt; } ol { margin: 0 0 6pt; }
 table { border-collapse: collapse; width: 100%; margin: 5pt 0; font-size: 9.2pt; line-height: 1.25; }
 th, td { border: 0.5pt solid #888; padding: 2.5pt 5pt; text-align: left; vertical-align: top; }
-th { background: #eee; } tr { break-inside: avoid; }
+th { background: #eee; } table { break-inside: avoid; }
 img { display: block; max-width: 100%; max-height: 72mm; margin: 5pt auto; }
 p:has(img) { break-after: avoid; }
 code { font-size: 9pt; overflow-wrap: anywhere; }

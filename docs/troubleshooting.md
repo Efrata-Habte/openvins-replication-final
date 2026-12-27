@@ -45,7 +45,9 @@ Environment: Ubuntu 24.04 (WSL 2), ROS 2 Jazzy, OpenVINS commit `69488123ed`.
 * **Fix:** changed the subscription to reliable with a queue of 2000. Saved as
   `patches/openvins-imu-queue.patch`.
 * **Check:** repeating the run at the same speed with only this change gave all 27,990 messages and an
-  ATE of 0.044 m / 0.58 deg. This compares one run of each setup.
+  ATE of 0.044 m / 0.58 deg. Three more runs gave an identical trajectory. Four more runs of the
+  released code lost 30 to 33% of the updates each: three had an ATE of 0.108 to 0.190 m, and run 4
+  diverged (630 m). Other programs were also running on the computer during run 4.
 
 ## 6. Benchmark script hung after playback
 
