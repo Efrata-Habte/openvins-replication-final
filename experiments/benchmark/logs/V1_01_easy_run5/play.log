@@ -1,0 +1,10 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1798380496.679375554] [rosbag2_storage]: Opened database '/home/makrina/datasets/euroc/V1_01_easy_ros2/V1_01_easy_ros2.db3' for READ_ONLY.
+[INFO] [1798380496.679636328] [rosbag2_player]: Set rate to 1
+[WARN] [1798380496.682150213] [rosbag2_player]: Ignoring a topic '/fcu/motor_speed', reason: package 'asctec_hl_comm' not found, searching: [/home/makrina/ov_ws/install/ov_msckf, /home/makrina/ov_ws/install/ov_init, /home/makrina/ov_ws/install/ov_eval, /home/makrina/ov_ws/install/ov_data, /home/makrina/ov_ws/install/ov_core, /home/makrina/ros2_ws/install/my_robot_nodes, /home/makrina/ros2_ws/install/my_robot_interfaces, /home/makrina/ros2_ws/install/diffdrive_bot, /home/makrina/ros2_ws/install/lab_interfaces, /opt/ros/jazzy].
+[INFO] [1798380496.696934950] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1798380496.697051010] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1798380496.697096463] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1798380496.697144693] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1798380496.697208249] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+[INFO] [1798380496.698575998] [rosbag2_player]: Playback until timestamp: -1
+[WARN] [1798380498.358758379] [ROSBAG2_TRANSPORT]: Publisher for topic '/fcu/motor_speed' not found

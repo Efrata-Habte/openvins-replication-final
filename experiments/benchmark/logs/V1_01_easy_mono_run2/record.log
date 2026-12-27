@@ -1,0 +1,15 @@
+[WARN] [ros2bag]: Positional "topics" argument deprecated. Please use optional "--topics" argument instead.
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1798379583.157631044] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1798379583.157661633] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1798379583.161468129] [rosbag2_recorder]: Starting recording to '/home/makrina/openvins-replication-final/experiments/benchmark/results/V1_01_easy_mono_run2/pose_bag'
+[INFO] [1798379583.163551717] [rosbag2_recorder]: Listening for topics...
+[INFO] [1798379583.163613732] [rosbag2_recorder]: Recording...
+[INFO] [1798379583.163710205] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1798379583.269194236] [rosbag2_recorder]: Subscribed to topic '/ov_msckf/odomimu'
+[INFO] [1798379583.270291891] [rosbag2_recorder]: Subscribed to topic '/ov_msckf/poseimu'
+[INFO] [1798379583.270344499] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1798379583.270349826] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1798379729.567009582] [rosbag2_recorder]: Pausing recording.
+[INFO] [1798379729.567572166] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1798379729.572484168] [rosbag2_recorder]: Recording stopped
+[INFO] [1798379729.577381605] [rosbag2_recorder]: Event publisher thread: Exited

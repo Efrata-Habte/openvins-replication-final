@@ -1,0 +1,13 @@
+RPE w.r.t. translation part (m)
+for delta = 20 (frames) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	0.400125
+      mean	0.039820
+    median	0.026517
+       min	0.001499
+      rmse	0.064565
+       sse	11.518043
+       std	0.050823
+
+Plots saved to experiments/benchmark/results/V1_01_easy_run1/eval/plots/rpe_trans_1s.pdf

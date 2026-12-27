@@ -1,0 +1,12 @@
+APE w.r.t. translation part (m)
+(with SE(3) Umeyama alignment)
+
+       max	0.092986
+      mean	0.041097
+    median	0.039668
+       min	0.005256
+      rmse	0.044367
+       sse	5.478231
+       std	0.016718
+
+Plots saved to /home/makrina/openvins-replication-final/experiments/benchmark/results/V1_01_easy_imuqueue_run2/eval/plots/ape_trans.pdf

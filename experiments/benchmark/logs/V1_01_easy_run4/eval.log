@@ -1,0 +1,181 @@
+APE w.r.t. translation part (m)
+(with SE(3) Umeyama alignment)
+
+       max	1814.373928
+      mean	518.124489
+    median	475.165270
+       min	46.024045
+      rmse	629.712663
+       sse	1103565358.602253
+       std	357.889720
+
+Plots saved to /home/makrina/openvins-replication-final/experiments/benchmark/results/V1_01_easy_run4/eval/plots/ape_trans.pdf
+APE w.r.t. rotation angle in degrees (deg)
+(with SE(3) Umeyama alignment)
+
+       max	48.356329
+      mean	45.958439
+    median	46.215920
+       min	43.384940
+      rmse	45.975985
+       sse	5882680.878789
+       std	1.270071
+
+RPE w.r.t. translation part (m)
+for delta = 8.0 (m) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	8.851026
+      mean	7.282447
+    median	7.810774
+       min	1.978593
+      rmse	7.442661
+       sse	143136.047930
+       std	1.535962
+
+RPE w.r.t. rotation angle in degrees (deg)
+for delta = 8.0 (m) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	2.924498
+      mean	0.421194
+    median	0.233058
+       min	0.003471
+      rmse	0.677277
+       sse	1185.290443
+       std	0.530376
+
+RPE w.r.t. translation part (m)
+for delta = 16.0 (m) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	17.428117
+      mean	14.880476
+    median	15.687722
+       min	5.067462
+      rmse	15.037103
+       sse	617292.488944
+       std	2.164693
+
+RPE w.r.t. rotation angle in degrees (deg)
+for delta = 16.0 (m) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	3.188934
+      mean	0.568344
+    median	0.347145
+       min	0.006533
+      rmse	0.801588
+       sse	1754.144867
+       std	0.565269
+
+RPE w.r.t. translation part (m)
+for delta = 24.0 (m) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	25.558592
+      mean	22.452652
+    median	23.505184
+       min	7.540963
+      rmse	22.619980
+       sse	1406051.299678
+       std	2.746257
+
+RPE w.r.t. rotation angle in degrees (deg)
+for delta = 24.0 (m) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	3.352360
+      mean	0.753564
+    median	0.478292
+       min	0.007525
+      rmse	1.032695
+       sse	2930.631972
+       std	0.706117
+
+RPE w.r.t. translation part (m)
+for delta = 32.0 (m) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	33.735776
+      mean	29.895582
+    median	31.189797
+       min	11.022030
+      rmse	30.091978
+       sse	2495632.848516
+       std	3.432399
+
+RPE w.r.t. rotation angle in degrees (deg)
+for delta = 32.0 (m) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	3.473107
+      mean	0.876392
+    median	0.558765
+       min	0.017720
+      rmse	1.163455
+       sse	3730.598959
+       std	0.765222
+
+RPE w.r.t. translation part (m)
+for delta = 40.0 (m) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	41.968384
+      mean	37.213964
+    median	38.841508
+       min	16.919485
+      rmse	37.444562
+       sse	3872587.043842
+       std	4.149232
+
+RPE w.r.t. rotation angle in degrees (deg)
+for delta = 40.0 (m) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	3.712066
+      mean	1.014747
+    median	0.644584
+       min	0.004399
+      rmse	1.323102
+       sse	4835.151483
+       std	0.849050
+
+RPE w.r.t. translation part (m)
+for delta = 48.0 (m) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	50.228908
+      mean	44.240870
+    median	46.630193
+       min	24.792793
+      rmse	44.519680
+       sse	5470325.305290
+       std	4.974672
+
+RPE w.r.t. rotation angle in degrees (deg)
+for delta = 48.0 (m) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	4.162236
+      mean	1.152092
+    median	0.738655
+       min	0.017360
+      rmse	1.500511
+       sse	6214.231619
+       std	0.961363
+
+RPE w.r.t. translation part (m)
+for delta = 20 (frames) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	77.297273
+      mean	17.127869
+    median	11.340189
+       min	0.007015
+      rmse	24.362375
+       sse	1639910.423339
+       std	17.325167
+
+Plots saved to /home/makrina/openvins-replication-final/experiments/benchmark/results/V1_01_easy_run4/eval/plots/rpe_trans_1s.pdf
+results in /home/makrina/openvins-replication-final/experiments/benchmark/results/V1_01_easy_run4/eval
