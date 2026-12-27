@@ -48,11 +48,9 @@ sleep 3
 
 kill -INT $REC_PID; wait $REC_PID 2>/dev/null || true
 if [ "$RVIZ" = "true" ]; then
-  echo "[run] playback done; close RViz or press Ctrl+C to stop OpenVINS"
-  wait $OV_PID 2>/dev/null || true
-else
-  kill -INT $OV_PID; wait $OV_PID 2>/dev/null || true
+  read -rp "[run] playback done; press Enter to close RViz and save the trajectory " || true
 fi
+kill -INT $OV_PID; wait $OV_PID 2>/dev/null || true
 
 python3 -c "print(f'[run] playback wall time {float($END)-float($START):.1f} s')" | tee "$LOG/walltime.txt"
 "$REPO/.venv/bin/python" "$REPO/scripts/trajectory_evaluation/bag_to_tum.py" \
