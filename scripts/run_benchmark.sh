@@ -11,6 +11,8 @@
 #   BAG     ROS 2 bag directory         (default ~/datasets/euroc/V1_01_easy_ros2)
 #   CONFIG  OpenVINS config name        (default euroc_mav)
 set -euo pipefail
+# Job control: without it, background jobs in a script ignore SIGINT and the recorder never stops.
+set -m
 
 RUN=${1:-V1_01_easy_run1}
 RVIZ=${2:-false}

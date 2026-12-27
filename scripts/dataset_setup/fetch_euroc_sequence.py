@@ -56,7 +56,7 @@ def download_range(url: str, start: int, size: int, path: str, attempts: int = 5
         print(f"  downloading bytes {have}..{size} ({100 * have / size:.1f} %)", flush=True)
         with open(path, "ab") as f:
             subprocess.run(
-                ["curl", "-sSL", "--retry", "3", "-r", f"{start + have}-{start + size - 1}", url],
+                ["curl", "-sSL", "--retry", "3", "--speed-limit", "1024", "--speed-time", "20", "-r", f"{start + have}-{start + size - 1}", url],
                 stdout=f,
                 check=False,
             )
