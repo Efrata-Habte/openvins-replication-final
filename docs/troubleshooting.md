@@ -55,3 +55,13 @@ Environment: Ubuntu 24.04 (WSL 2), ROS 2 Jazzy, OpenVINS commit `69488123ed`.
 * **Diagnosis:** the pose recorder was still running. Background jobs in a non-interactive shell ignore
   SIGINT, so the script's stop signal had no effect.
 * **Fix:** `set -m` in `run_benchmark.sh` turns on job control, so the signal is received.
+
+## 7. Trajectory not saved when running from a terminal
+
+* **Symptom:** the first run with RViz played correctly but ended with `FileNotFoundError` for the
+  recorded poses.
+* **Diagnosis:** after fix 6, the pose recorder was paused as soon as it started (process state `T`).
+  With job control on, a background job that reads from the terminal is stopped, and
+  `ros2 bag record` listens for key presses.
+* **Fix:** start the background programs with `< /dev/null`. The script now also stops with an error if
+  the recorder does not start.

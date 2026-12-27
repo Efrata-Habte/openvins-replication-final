@@ -33,13 +33,18 @@ rm -rf "$OUT/pose_bag"
 
 echo "[run] OpenVINS config=$CONFIG rviz=$RVIZ rate=$RATE extra=${EXTRA[*]:-none}"
 ros2 launch ov_msckf subscribe.launch.py config:="$CONFIG" rviz_enable:="$RVIZ" "${EXTRA[@]}" \
-  > "$LOG/openvins.log" 2>&1 &
+  < /dev/null > "$LOG/openvins.log" 2>&1 &
 OV_PID=$!
+REC_PID=
+# If the script is interrupted (Ctrl+C), do not leave OpenVINS or the recorder running.
+trap 'kill -INT $OV_PID $REC_PID 2>/dev/null || true' EXIT
 sleep 4
 
-ros2 bag record -o "$OUT/pose_bag" /ov_msckf/poseimu /ov_msckf/odomimu > "$LOG/record.log" 2>&1 &
+ros2 bag record -o "$OUT/pose_bag" /ov_msckf/poseimu /ov_msckf/odomimu \
+  < /dev/null > "$LOG/record.log" 2>&1 &   # no stdin: a background job that reads the terminal is paused
 REC_PID=$!
-sleep 2
+for _ in $(seq 15); do sleep 1; grep -q "All requested topics are subscribed" "$LOG/record.log" && break; done
+grep -q "All requested topics are subscribed" "$LOG/record.log" || { echo "[run] ERROR: the recorder did not start, see $LOG/record.log"; exit 1; }
 
 START=$(date +%s.%N)
 ros2 bag play "$BAG" --rate "$RATE" > "$LOG/play.log" 2>&1
