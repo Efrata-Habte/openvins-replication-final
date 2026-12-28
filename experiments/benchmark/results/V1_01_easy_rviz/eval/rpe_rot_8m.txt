@@ -1,0 +1,12 @@
+RPE w.r.t. rotation angle in degrees (deg)
+for delta = 8.0 (m) using all pairs
+(with SE(3) Umeyama alignment)
+
+       max	1.486903
+      mean	0.524308
+    median	0.518689
+       min	0.020308
+      rmse	0.585759
+       sse	817.640718
+       std	0.261180
+
