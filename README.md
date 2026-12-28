@@ -89,4 +89,12 @@ sequence has incorrect orientations.
 Screen recordings:
 
 - Stereo run (Part 3): https://drive.google.com/file/d/1jp28h2IhC4RRQ8_qdxm3unzx7CIKEaBv/view
+- Handheld run (Part 5): https://drive.google.com/file/d/1HAmiPPO2pjKbm1Ks4cLUFpmszMLgOftP/view
+- Recording the handheld walk (Part 5): https://drive.google.com/file/d/1n5YTse5xxdKpUuo3yK_t_lhdzXddK8jO/view
 - One-camera run (Part 6): https://drive.google.com/file/d/1n6Gkexcj63-xcSX5WJrZkKPBb5JpZK_5/view
+
+## Handheld experiment (Part 5)
+
+Done with Zeamanuel Mebit. Code, configuration and trajectory are in
+[Openvins-handheld](https://github.com/Efrata-Habte/Openvins-handheld); the write-up is Appendix A of
+the report. The estimated loop is 62.1 m long with an end-point error of 1.26 m (2.0%).
