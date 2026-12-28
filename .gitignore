@@ -25,3 +25,8 @@ __pycache__/
 
 # generated
 report/report.html
+
+# per-run logs and evaluation output (regenerate with the scripts; metrics are in summary.csv)
+experiments/benchmark/logs/
+experiments/benchmark/results/*/eval/
+experiments/benchmark/results/*/pose_bag/

@@ -71,7 +71,8 @@ bash scripts/trajectory_evaluation/evaluate.sh $R/estimate_tum.txt \
 Use the ground truth from the OpenVINS repository, as above. The original EuRoC file for this
 sequence has incorrect orientations.
 
-`scripts/trajectory_evaluation/make_figures.py` draws the report figures. It also needs
+`scripts/trajectory_evaluation/summarize.py` collects all evaluated runs into `experiments/benchmark/summary.csv`, and
+`scripts/trajectory_evaluation/make_figures.py` draws the report figures from it. It also needs
 `V1_01_easy_run1`, a run of the released code.
 
 ## Contents
@@ -80,8 +81,12 @@ sequence has incorrect orientations.
 |---|---|
 | `scripts/` | Download, run, evaluation and figure scripts |
 | `patches/` | The two changes made to OpenVINS |
-| `experiments/benchmark/results/` | Estimated trajectories, ATE and RPE for each run |
+| `experiments/benchmark/summary.csv` | ATE, RPE, IMU updates and frame time for every run |
+| `experiments/benchmark/results/` | Estimated trajectory of each run (TUM format) |
 | `docs/` | Environment, paper notes and problems encountered |
 | `report/` | Technical report |
 
-Screen recording: **[TO ADD: link]**
+Screen recordings:
+
+- Stereo run (Part 3): https://drive.google.com/file/d/1jp28h2IhC4RRQ8_qdxm3unzx7CIKEaBv/view
+- One-camera run (Part 6): https://drive.google.com/file/d/1n6Gkexcj63-xcSX5WJrZkKPBb5JpZK_5/view

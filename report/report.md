@@ -6,7 +6,7 @@
 
 **Combination 16:** cuVSLAM (Korovko et al., 2025) [1] and OpenVINS (Geneva et al., 2020) [2]
 
-**Repository:** https://github.com/Efrata-Habte/openvins-replication-final
+**Repository:** <https://github.com/Efrata-Habte/openvins-replication-final>
 
 ## Abstract
 
@@ -113,9 +113,11 @@ The IMU problem was the important one. Nothing crashed and the trajectory looked
 
 ### 5.1 RViz visualization
 
-**[TO ADD: RViz screenshot from the screen recording, as Figure 1]**
+![Stereo run in RViz](figures/rviz_stereo.png)
 
-Figure 1. The estimated trajectory in RViz during the replication run. The full run is in the screen recording: **[TO ADD: video link]**
+Figure 1. The stereo run in RViz at the end of playback. The green line is the estimated path, and the panel at the lower left shows the features tracked in both cameras. Recording: [screen recording on Google Drive](https://drive.google.com/file/d/1jp28h2IhC4RRQ8_qdxm3unzx7CIKEaBv/view).
+
+The ATE of this recorded run is 0.046 m, slightly higher than the 0.044 m in Table 1. RViz and the screen recorder were running at the same time, which raised the average time per frame from 17 ms to 53 ms. That is more than the 50 ms between images, so OpenVINS skipped some of them. The results below come from runs without RViz.
 
 ### 5.2 Trajectory and absolute error
 
@@ -231,6 +233,10 @@ I replicated OpenVINS on EuRoC V1_01_easy and reached an ATE of 0.044 m and 0.58
 | Paper, one camera | 0.058 | 0.699 | | | |
 
 Table B1. Two cameras against one on V1_01_easy.
+
+![One-camera run in RViz](figures/rviz_one_camera.png)
+
+Figure B1. The one-camera run in RViz. The green line is the estimated path, and the panel at the lower left shows the features tracked in the single camera. Recording: [screen recording on Google Drive](https://drive.google.com/file/d/1n6Gkexcj63-xcSX5WJrZkKPBb5JpZK_5/view).
 
 **Interpretation.** With one camera the position error rises by 0.009 m, or about 20%, and each frame takes about 24% less time. This makes sense. Two cameras a known distance apart give depth directly, while one camera has to move before it can triangulate a point. The loss is small because the IMU provides scale and this flight has plenty of motion.
 

@@ -6,7 +6,7 @@ Alignment is SE(3) without scale, as in evaluate.sh.
 """
 import argparse
 import copy
-import re
+import csv
 from pathlib import Path
 
 import matplotlib
@@ -75,8 +75,9 @@ def main():
 
     # 3. RPE by segment length
     d = [8, 16, 24, 32, 40, 48]
+    rows = {r["run"]: r for r in csv.DictReader(open(RES.parent / "summary.csv"))}
     def rmse(run, kind, x):
-        return float(re.search(r"rmse\s+([\d.]+)", (RES / run / "eval" / f"rpe_{kind}_{x}m.txt").read_text())[1])
+        return float(rows[run][f"rpe_{x}m_{'m' if kind == 'trans' else 'deg'}"])
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.8), layout="constrained")
     for ax, kind, unit in zip(axes, ("trans", "rot"), ("Translation RPE (m)", "Rotation RPE (deg)")):
         for run, c, m, name in ((STOCK, ORANGE, "s", "Original IMU queue (run 1)"),
